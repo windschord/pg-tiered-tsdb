@@ -1,0 +1,86 @@
+# 用語集と検査ポリシー（汎用時系列DB）
+# 配置: docs/requirements/glossary.yaml
+
+terms:
+  - name: サンプル
+    definition: "ある系列の、ある時刻における1つの値（時刻と値の組）"
+    aliases: [データポイント, 点]
+  - name: 系列
+    definition: "メトリクス名とラベルの組で一意に決まる、サンプルの並び"
+    aliases: [シリーズ, 時系列ID]
+  - name: アクティブ系列
+    definition: "直近の取り込み間隔の中でサンプルが届いている系列"
+    aliases: []
+  - name: 基準プロファイル
+    definition: "性能目標を測る基準の構成。DB に使うメモリで小（8GB）・中（16GB）・大（32GB）の3つ。区画の幅と raw を持つ時間の既定値が構成ごとに決まる"
+    aliases: [基準ハード]
+  - name: 範囲クエリ
+    definition: "開始と終了の時刻と間隔を指定して、その期間の系列の値の並びを返す問い合わせ。PromQL の範囲の問い合わせや、同じ内容の SQL を指す"
+    aliases: [レンジクエリ, query_range]
+  - name: 世代
+    definition: "経過日数で分けたデータのまとまり。新しい世代ほど速く読め、古い世代ほど高い圧縮率で持つ。どの保存先に置くかは配置の条件で決まる"
+    aliases: [ティア, tier]
+  - name: サーバー
+    definition: "PostgreSQL を動かす1台の機械（ノード）。HA 構成では主1台と複製先2台以上。要件では「ノード」とも書く"
+    aliases: []
+  - name: 記憶装置
+    definition: "SSD や HDD など、データを書き込む装置。保存先どうしは別の記憶装置にする。「ストレージ」と書くと、記憶装置のことも保存先のこともあるので、要件ではこの2つを言い分ける"
+    aliases: [書き込みデバイス]
+  - name: 保存先
+    definition: "データを置く場所の区分。1つ目は PostgreSQL 本体の置き場（データディレクトリ）で必ずあり、WAL・カタログ・一時ファイルとともに常に書かれる。2つ目からは利用者が足す場所で、PostgreSQL のテーブルスペースに当たる。利用者は速さや用途（例: 書き込みを抑えたい）を指定でき、書き込みを抑える指定は2つ目以降にだけできる。記憶装置が1つだけの構成では1つ目だけで動かす。保存先どうしは別の記憶装置にし、同じ装置を指す設定はエラーで断る（REQ-0035。同じ装置かどうかを見分けられない場合は、断らずに警告で示す）"
+    aliases: []
+  - name: 配置の条件
+    definition: "どのデータをどの保存先に置くかを決める条件。経過日数とデータの種類の組み合わせで決める"
+    aliases: [配置ルール]
+  - name: データの種類
+    definition: "用途で分けたデータの区分。最初のリリースはメトリクス。ログなどは次以降のリリースで必要になったら加える"
+    aliases: [データ種別]
+  - name: コネクタ
+    definition: "Prometheus 向けの機能（remote write・remote read・PromQL）。最初は本体と一緒に配り、別の部品として切り離せる作りにする"
+    aliases: [アダプター]
+
+policy:
+  # 要求文に含めてはならない曖昧語。プロジェクト固有の語を追加する
+  ambiguous_words:
+    - 適切に
+    - 適宜
+    - 必要に応じて
+    - など
+    - なるべく
+    - 可能な限り
+    - 高速
+    - 十分
+    - 柔軟
+    - 簡単に
+    - 素早く
+    - 使いやすい
+    - ユーザーフレンドリー
+    - 基本的に
+    - 原則として
+    - 極力
+
+  # 複数の要求が異なる値を主張してよい asserts のキー（列挙が正当な場合のみ）
+  multi_value_keys: []
+
+  # rationale.decided_at からこの日数を超えた有効要求に鮮度警告を出す
+  stale_days: 365
+
+  # 人が確認する検証の last_verified からこの日数を超えたら期限切れ警告
+  manual_stale_days: 180
+
+  # verified_by がAI・botに見えるが人である名前（誤判定の回避用）
+  human_verifiers: []
+
+  # reqctl.py trace が要求IDを探すフォルダ（--src / --tests を省いたときに使う。CIと手元で同じ設定にするため）。
+  # glob 可（例: trace_tests: ["components/*/test"] や ["**/*_test.go"]）
+  trace_src: [src]
+  trace_tests: [tests]
+  # 実装側から除くパス（CHANGELOG.md・.github・.claude・docs・scripts/reqctl.py と Markdown の文書は常に除く）
+  trace_exclude: []
+  # テストが実装と同じファイルにある言語（Rust のインラインテストなど）は true にし、そのファイルを trace_tests にも書く
+  trace_inline_tests: false
+
+  # 要求・ストーリーを置いてよいファイル（docs/requirements からの相対パス）。
+  # CUEを正にするなら [requirements.yaml] にする。ここ以外に要求があると E-NONCANONICAL で落ちる。
+  # CUEなしで複数ファイルに分けるなら、空のままにする（全ファイルが正）
+  canonical_files: [requirements.yaml]
