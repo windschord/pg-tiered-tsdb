@@ -50,3 +50,12 @@
 | 要求の確定待ち | REQ-0044 | draft のまま。active にするか判断が必要 |
 | 要求の確定待ち | REQ-0045 | draft のまま。active にするか判断が必要 |
 | 要求の確定待ち | REQ-0046 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0047 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0048 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0049 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0050 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0051 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0052 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0053 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0054 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0055 | draft のまま。active にするか判断が必要 |
