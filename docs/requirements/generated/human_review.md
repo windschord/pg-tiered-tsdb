@@ -58,3 +58,6 @@
 | 要求の確定待ち | REQ-0052 | draft のまま。active にするか判断が必要 |
 | 要求の確定待ち | REQ-0054 | draft のまま。active にするか判断が必要 |
 | 要求の確定待ち | REQ-0055 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0056 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0057 | draft のまま。active にするか判断が必要 |
+| 要求の確定待ち | REQ-0058 | draft のまま。active にするか判断が必要 |
